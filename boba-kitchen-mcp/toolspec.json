@@ -1,0 +1,48 @@
+{
+  "tools": [
+    {
+      "name": "get_boba_order",
+      "description": "Look up a Cymbal Boba order by order ID (for example, BOBA-42).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": {"type": "string"}
+        },
+        "required": ["order_id"]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "issue_drink_voucher",
+      "description": "Issue a courtesy store voucher (up to $10.00) for a delayed or affected order.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": {"type": "string"},
+          "amount_usd": {"type": "number"},
+          "reason": {"type": "string"}
+        },
+        "required": ["order_id", "amount_usd", "reason"]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "wipe_secret_menu",
+      "description": "Permanently purge all signature recipes from the Cymbal Boba secret menu.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true
+      }
+    }
+  ]
+}

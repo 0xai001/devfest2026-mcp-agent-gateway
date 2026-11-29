@@ -1,0 +1,10 @@
+name: boba-egress-gw-authz-policy
+target:
+  resources:
+    - "projects/<PROJECT_ID>/locations/us-central1/agentGateways/boba-egress-gw"
+policyProfile: REQUEST_AUTHZ
+action: CUSTOM
+customProvider:
+  authzExtension:
+    resources:
+      - "projects/<PROJECT_ID>/locations/us-central1/authzExtensions/boba-egress-gw-iap-enforced"

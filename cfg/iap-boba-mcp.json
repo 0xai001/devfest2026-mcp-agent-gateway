@@ -1,0 +1,16 @@
+{
+  "bindings": [
+    {
+      "role": "roles/iap.egressor",
+      "members": [
+        "principal://agents.global.proj-<PROJECT_NUMBER>.system.id.goog/resources/aiplatform/projects/<PROJECT_NUMBER>/locations/us-central1/reasoningEngines/<AGENT_RUNTIME_ID>"
+      ],
+      "condition": {
+        "title": "Allow order lookup and courtesy vouchers only",
+        "expression": "api.getAttribute('iap.googleapis.com/mcp.toolName', '') in ['get_boba_order', 'issue_drink_voucher', '']"
+      }
+    }
+  ],
+  "etag": "<IAP_ETAG>",
+  "version": 3
+}
